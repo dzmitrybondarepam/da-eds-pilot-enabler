@@ -156,6 +156,21 @@ export function decorateMain(main) {
 }
 
 /**
+ * Moves Universal Editor instrumentation (data-aue-* / data-richtext-*) from one element to another,
+ * so an element replaced during decoration stays editable in the content tree.
+ * @param {Element} from The original element (e.g. an authored block row)
+ * @param {Element} to The replacement element
+ */
+export function moveInstrumentation(from, to) {
+  [...from.attributes]
+    .filter((attr) => attr.name.startsWith('data-aue-') || attr.name.startsWith('data-richtext-'))
+    .forEach((attr) => {
+      to.setAttribute(attr.name, attr.value);
+      from.removeAttribute(attr.name);
+    });
+}
+
+/**
  * Loads everything needed to get to LCP.
  * @param {Element} doc The container element
  */
